@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоговое тестирование</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+
+    <!-- Защитная шторка при потере фокуса -->
+    <div id="blur-overlay" class="overlay hidden">
+        <div class="modal">
+            <h2>Внимание! Нарушение режима</h2>
+            <p id="warning-text">Вы покинули окно тестирования. Это первое предупреждение. При повторном уходе тест завершится автоматически.</p>
+            <button id="resume-btn" class="btn">Вернуться к тесту</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Экран входа -->
+        <div id="start-screen" class="card">
+            <h1>Итоговое тестирование</h1>
+            <div class="rules">
+                <p><strong>Правила проведения:</strong></p>
+                <ul>
+                    <li>Выбирается <strong>25 случайных вопросов</strong> из разных тем.</li>
+                    <li>Разрешена только <strong>одна попытка</strong> прохождения теста.</li>
+                    <li>Запрещено переключаться на другие вкладки, сворачивать браузер или уходить в другие приложения.</li>
+                    <li><strong>1-е нарушение:</strong> предупреждение.</li>
+                    <li><strong>2-е нарушение:</strong> автоматическое завершение теста.</li>
+                </ul>
+            </div>
+            <p id="lock-notice" class="status-fail hidden"></p>
+            <input type="text" id="student-name" placeholder="Введите Фамилию Имя Отчество" autocomplete="off" required>
+            <input type="text" id="student-group" placeholder="Введите номер группы" autocomplete="off" required>
+            <button id="start-btn" class="btn">Начать тестирование</button>
+        </div>
+
+        <!-- Экран тестирования -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="header-bar">
+                <span id="progress-text">Вопрос 1 из 25</span>
+                <span id="elapsed-timer">Время: 00:00</span>
+                <span id="violation-counter">Нарушений: 0/1</span>
+            </div>
+            <div id="topic-badge" class="badge">Тема</div>
+            <h2 id="question-text" class="no-select">Текст вопроса</h2>
+            <div id="answers-container" class="answers-grid no-select"></div>
+            <button id="next-btn" class="btn" disabled>Следующий вопрос</button>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="result-screen" class="card hidden">
+            <h1>Тестирование завершено</h1>
+            <div id="status-banner" class="status-ok">Тест завершён в штатном режиме</div>
+
+            <div class="result-details">
+                <p><strong>Студент:</strong> <span id="res-name"></span></p>
+                <p><strong>Группа:</strong> <span id="res-group"></span></p>
+                <p><strong>Результат:</strong> <span id="res-score"></span> из <span id="res-total"></span> (<span id="res-percent"></span>%)</p>
+                <p><strong>Затрачено времени:</strong> <span id="res-duration"></span></p>
+                <p><strong>Нарушений:</strong> <span id="res-violations"></span></p>
+                <p><strong>Время завершения:</strong> <span id="res-time"></span></p>
+            </div>
+
+            <div class="barcode-box">
+                <p><strong>QR-код результата:</strong></p>
+                <div id="qr-container" class="barcode-wrap"></div>
+                <p id="cert-raw-text" class="barcode-caption"></p>
+                <p class="hint">Покажите или сфотографируйте этот QR-код для проверки преподавателем. Результат сохранён на этом устройстве: если закроете страницу, он откроется снова.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="qrcode.js"></script>
+    <script src="questions_enc.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
