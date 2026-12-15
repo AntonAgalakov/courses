@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Функции в Python</title>
+<meta name="claude:search" content="Python Функции">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#1e1b3a;--muted:#5f5a7a;--acc:#6d28d9;--acc2:#0891b2;--pink:#db2777;--orange:#ea580c;--green:#16a34a;--yellow:#facc15;--line:#e4e0f5;--code:#161433}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#6d28d9,#db2777 55%,#ea580c);color:#fff;padding:44px 20px 52px;position:relative;overflow:hidden}
+header .wrap{max-width:1020px;margin:0 auto;position:relative;z-index:1}
+header h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0 0 16px;max-width:680px;font-size:17px;opacity:.95}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;font-weight:700;backdrop-filter:blur(4px)}
+.badge .star{color:var(--yellow);font-size:20px}
+.blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);z-index:0}
+nav{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 10px rgba(30,27,58,.08);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--acc);font-weight:700;padding:7px 13px;border-radius:999px;font-size:14px}
+nav a:hover{background:#ede9fe}
+main{max-width:1020px;margin:0 auto;padding:22px 16px 80px}
+section{background:var(--card);border-radius:20px;padding:28px;margin:22px 0;box-shadow:0 6px 24px rgba(30,27,58,.07)}
+h2{font-size:26px;margin:0 0 4px}
+.chapter{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:16px}
+h3{margin:22px 0 8px;font-size:19px;color:var(--acc)}
+code{font-family:Consolas,Menlo,"Courier New",monospace;background:#ede9fe;color:#4c1d95;padding:1px 6px;border-radius:5px;font-size:.95em}
+.codebox{background:var(--code);color:#e9e5ff;border-radius:14px;padding:16px 18px;font-family:Consolas,Menlo,monospace;font-size:15px;overflow-x:auto;white-space:pre}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;background:var(--acc);color:#fff;box-shadow:0 4px 0 #4c1d95;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4c1d95}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.o{background:var(--orange);box-shadow:0 4px 0 #9a3412}
+.btn.o:active{box-shadow:0 1px 0 #9a3412}
+.btn.t{background:var(--acc2);box-shadow:0 4px 0 #155e75}
+.btn.t:active{box-shadow:0 1px 0 #155e75}
+.btn.g{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 2px #c4b5fd}
+.btn.g:active{box-shadow:inset 0 0 0 2px #c4b5fd}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);transition:all .15s}
+.tab:hover{border-color:#c4b5fd}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{border-radius:16px;padding:16px;background:linear-gradient(160deg,#fff,#faf5ff);border:2px solid var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-3px) rotate(-.4deg)}
+.card .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-bottom:8px;font-size:18px}
+.card b{font-size:16px}
+.callout{background:linear-gradient(120deg,#fef9c3,#fff7ed);border-left:6px solid var(--yellow);border-radius:12px;padding:12px 16px;margin:16px 0}
+.say{background:#ecfeff;border:2px dashed var(--acc2);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}
+.say b{color:var(--acc2)}
+.anat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:680px){.anat{grid-template-columns:1fr}}
+.anat div{background:#fdf2f8;border-radius:10px;padding:9px 12px;font-size:15px}
+.anat b{color:var(--pink)}
+/* model */
+.model{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:14px}
+@media(max-width:680px){.model{grid-template-columns:1fr}}
+.slot{border:2px dashed #c4b5fd;border-radius:16px;padding:16px;min-height:90px;display:flex;align-items:center;justify-content:center;background:#faf5ff}
+.fn{width:150px;height:150px;border-radius:26px;background:linear-gradient(135deg,var(--acc),var(--pink));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px;box-shadow:0 8px 0 #9d174d;transition:transform .3s;margin:0 auto}
+.fn.work{animation:wobble .5s ease-in-out 2}
+@keyframes wobble{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.fn small{font-weight:600;opacity:.9;font-size:13px}
+.val{background:#fff;border-radius:12px;padding:10px 16px;font-family:Consolas,Menlo,monospace;font-size:20px;font-weight:800;box-shadow:0 3px 0 #c4b5fd;opacity:0;transition:opacity .4s,transform .4s}
+.val.show{opacity:1;transform:scale(1)}
+.val.out{background:#fef9c3;box-shadow:0 3px 0 #facc15;transform:scale(.7)}
+.val.out.show{transform:scale(1);transition:all .5s cubic-bezier(.2,1.6,.4,1)}
+.val.in{animation:slidein .6s ease-out}
+@keyframes slidein{from{transform:translateX(-140px);opacity:0}to{transform:none;opacity:1}}
+input[type=text]{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #c4b5fd;width:100%;max-width:280px}
+input[type=text]:focus,textarea:focus,select:focus{outline:3px solid #c4b5fd;border-color:var(--acc)}
+/* trace */
+.trace{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:820px){.trace{grid-template-columns:1fr}}
+#codeBox{background:var(--code);border-radius:14px;padding:12px 8px;min-height:200px}
+.ln{display:flex;gap:10px;padding:4px 8px;border-radius:8px;transition:background .25s,transform .25s;font-family:Consolas,Menlo,monospace;font-size:15px;color:#e9e5ff}
+.ln.hl{background:#6d28d9;transform:translateX(6px);box-shadow:0 0 0 2px #c4b5fd inset}
+.ln .no{color:#8b84b0;min-width:20px;text-align:right;user-select:none}
+.ln .tx{white-space:pre}
+.side{display:flex;flex-direction:column;gap:10px}
+.box{background:#faf9ff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.frame{background:#fff;border:2px solid #ddd6fe;border-radius:8px;padding:5px 10px;margin:4px 0;font-family:Consolas,Menlo,monospace;font-size:14px;transition:all .3s}
+.frame.top{border-color:var(--pink);background:#fdf2f8;font-weight:700;transform:translateX(4px)}
+.var{font-family:Consolas,Menlo,monospace;font-size:15px;padding:2px 0}
+.var b{color:var(--pink)}
+.none{color:var(--muted);font-size:14px}
+#console{font-family:Consolas,Menlo,monospace;background:var(--code);color:#86efac;border-radius:10px;padding:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--pink),var(--orange));transition:width .3s}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #c4b5fd}
+.hint{font-size:14px;color:var(--muted)}
+/* quiz */
+.q{border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.q pre{white-space:pre-wrap;margin:8px 0;font-family:Consolas,Menlo,monospace;background:var(--code);color:#e9e5ff;padding:10px 12px;border-radius:10px;font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.opt.ok{background:#dcfce7;border-color:var(--green)}
+.opt.bad{background:#fee2e2;border-color:#dc2626}
+.why{margin-top:10px;font-size:15px;color:var(--muted)}
+/* playground */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.pg{grid-template-columns:1fr}}
+textarea{width:100%;min-height:260px;font-family:Consolas,Menlo,monospace;font-size:15px;padding:12px;border-radius:14px;border:2px solid #c4b5fd;background:#fcfcff;resize:vertical;tab-size:4;white-space:pre}
+#pyOut{background:var(--code);color:#e9e5ff;border-radius:14px;padding:12px;min-height:260px;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:15px}
+.done{color:var(--green);font-weight:800}
+/* cheat */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cheat div{border-radius:14px;padding:14px;background:linear-gradient(160deg,#ecfeff,#fff);border:2px solid #a5f3fc}
+.final{text-align:center;background:linear-gradient(135deg,#fde68a,#fbcfe8,#c4b5fd);border-radius:20px;padding:30px 20px;margin-top:22px}
+.final h2{font-size:30px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;z-index:999;animation:fall 2s linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="blob" style="width:220px;height:220px;right:-60px;top:-70px"></span>
+  <span class="blob" style="width:140px;height:140px;left:-40px;bottom:-50px"></span>
+  <div class="wrap">
+    <h1>Функции в Python</h1>
+    <p>Научимся создавать функции, передавать им данные, получать результаты и понимать, что происходит внутри</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#g1">1. Знакомство</a>
+  <a href="#g2">2. Пошаговый разбор</a>
+  <a href="#g3">3. Квиз</a>
+  <a href="#g4">4. Практикум</a>
+  <a href="#g5">5. Итоги</a>
+</nav>
+
+<main>
+
+<!-- ============ РАЗДЕЛ 1 ============ -->
+<section id="g1">
+  <div class="chapter">Раздел 1</div>
+  <h2>Что такое функция?</h2>
+  <p class="lead">Функция — именованный блок кода. Она получает данные, что-то с ними делает и возвращает результат. Написали один раз, вызываем сколько угодно.</p>
+
+  <div class="cards">
+    <div class="card"><div class="ic" style="background:#db2777">K</div><b>Кофемашина</b><br>Зёрна на входе, кофе на выходе. Нажали кнопку — машина выполнила свой алгоритм.</div>
+    <div class="card"><div class="ic" style="background:#ea580c">Ф</div><b>Формочка для печенья</b><br>Тесто на входе, готовая фигурка на выходе. Формочка одна, печений сколько угодно.</div>
+    <div class="card"><div class="ic" style="background:#0891b2">И</div><b>Кнопка «Прыжок» в игре</b><br>Код прыжка записан один раз, а персонаж прыгает столько, сколько нажмёшь.</div>
+  </div>
+
+  <h3>Анатомия функции</h3>
+  <div class="codebox">def greet(name):
+    return "Привет, " + name</div>
+  <div class="anat">
+    <div><b>def</b> — ключевое слово: «создаю функцию»</div>
+    <div><b>greet</b> — имя функции, придумываете сами</div>
+    <div><b>(name)</b> — параметр: коробочка для входных данных</div>
+    <div><b>:</b> — двоеточие открывает тело функции</div>
+    <div><b>отступ 4 пробела</b> — всё с отступом принадлежит функции</div>
+    <div><b>return</b> — отдаёт результат наружу и завершает функцию</div>
+  </div>
+
+  <div class="callout"><b>Запомните:</b> <code>print</code> <i>показывает</i> текст на экране, а <code>return</code> <i>отдаёт</i> значение в программу. Функция без <code>return</code> возвращает <code>None</code>, даже если внутри что-то напечатала.</div>
+
+  <h3>Попробуйте вызвать функцию</h3>
+  <p class="lead">Выберите функцию, задайте аргумент и нажмите «Вызвать». Внизу видно, какой код выполнился.</p>
+  <div class="tabs" id="mBtns"></div>
+  <input type="text" id="mIn" placeholder="Число, например 7" value="7">
+  <button class="btn" id="mGo" style="margin-left:6px">Вызвать</button>
+
+  <div class="model">
+    <div class="slot"><div class="val" id="mChip">7</div></div>
+    <div class="fn" id="mBox"><span id="mName">double</span><small>параметр x</small></div>
+    <div class="slot"><div class="val" id="mOut">?</div></div>
+  </div>
+  <div class="codebox" style="margin-top:14px" id="mCode"></div>
+  <div class="hint" style="margin-top:6px">Вызов: <code id="mCall"></code></div>
+</section>
+
+<!-- ============ РАЗДЕЛ 2 ============ -->
+<section id="g2">
+  <div class="chapter">Раздел 2</div>
+  <h2>Смотрим, как Python выполняет код</h2>
+  <p class="lead">Жмите «Вперёд», «Назад» или «Авто». Подсвечена строка, которая выполняется сейчас. Справа видно стек вызовов, переменные и вывод. Робот Пиксель объясняет каждый шаг.</p>
+
+  <div class="tabs" id="exTabs"></div>
+
+  <div class="trace">
+    <div>
+      <div id="codeBox"></div>
+      <div class="say"><b>Пиксель:</b> <span id="say"></span></div>
+    </div>
+    <div class="side">
+      <div class="box"><h4>Стек вызовов (верхний — выполняется)</h4><div id="stack"></div></div>
+      <div class="box"><h4>Глобальные переменные</h4><div id="gVars"></div></div>
+      <div class="box"><h4>Локальные переменные функции</h4><div id="lVars"></div></div>
+      <div class="box"><h4>Вывод на экран</h4><div id="console"></div></div>
+    </div>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div class="controls">
+    <button class="btn g" id="firstBtn">В начало</button>
+    <button class="btn g" id="prevBtn">Назад</button>
+    <button class="btn" id="nextBtn">Вперёд</button>
+    <button class="btn t" id="playBtn">Авто</button>
+    <label class="hint">Скорость
+      <select id="speed">
+        <option value="1600">медленно</option>
+        <option value="1000" selected>обычно</option>
+        <option value="500">быстро</option>
+      </select>
+    </label>
+    <span class="hint" id="stepNo" style="margin-left:auto;font-weight:700"></span>
+  </div>
+</section>
+
+<!-- ============ РАЗДЕЛ 3 ============ -->
+<section id="g3">
+  <div class="chapter">Раздел 3</div>
+  <h2>Квиз: ловушки функций</h2>
+  <p class="lead">За каждый верный ответ — звезда. Ошибаться можно и нужно: после ответа появится объяснение, почему всё работает именно так.</p>
+  <div id="quiz"></div>
+  <div id="quizScore" class="callout" style="display:none"></div>
+</section>
+
+<!-- ============ РАЗДЕЛ 4 ============ -->
+<section id="g4">
+  <div class="chapter">Раздел 4</div>
+  <h2>Практикум: 10 задач</h2>
+  <p class="lead">Решайте задачи по порядку: от простых к сложным. Каждая задача описывает функцию, её параметры и примеры. Реализуйте функцию в своей среде разработки и сверьте результаты с примерами.</p>
+  <div id="tasks"></div>
+</section>
+
+<!-- ============ РАЗДЕЛ 5 ============ -->
+<section id="g5">
+  <div class="chapter">Итоги</div>
+  <h2>Шпаргалка</h2>
+  <div class="cheat">
+    <div><b>Определение</b><br><code>def имя(параметры):</code> и тело с отступом</div>
+    <div><b>Вызов</b><br><code>имя(аргументы)</code>. Аргументы сопоставляются параметрам по порядку или по имени</div>
+    <div><b>Возврат</b><br><code>return значение</code> передаёт результат. Без <code>return</code> результат — <code>None</code></div>
+    <div><b>Значения по умолчанию</b><br><code>def f(a, b=1):</code> — параметр <code>b</code> можно не передавать</div>
+    <div><b>Области видимости</b><br>Переменная, присвоенная внутри функции, локальна. Глобальная не меняется без <code>global</code></div>
+    <div><b>Рекурсия</b><br>Функция вызывает сама себя. Нужны базовый случай и шаг к нему</div>
+    <div><b>Изменяемые объекты</b><br>Список, переданный в функцию, — тот же объект. Его изменение видно снаружи</div>
+  </div>
+  <h3>Домашнее задание</h3>
+  <p class="lead">Напишите функцию <code>digits_sum(n)</code>, которая возвращает сумму цифр натурального числа. Реализуйте её циклом и рекурсией, добавьте тесты и сравните результаты.</p>
+
+  <div class="final">
+    <h2>Вы собрали первый набор инструментов</h2>
+    <p>Придумайте свою функцию, например <code>pizza_price(slices)</code>, которая считает стоимость пиццы по числу кусочков. Чем больше функций вы напишете, тем проще станет программа.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtVal = v => {
+  if (Array.isArray(v)) return '[' + v.join(', ') + ']';
+  if (typeof v === 'string') return "'" + v + "'";
+  return String(v);
+};
+
+/* ---------- звёзды, уровни, конфетти ---------- */
+let stars = 0;
+const LEVELS = [[0,'Новичок'],[3,'Ученик'],[6,'Практик'],[9,'Мастер функций']];
+function addStars(n){
+  stars += n;
+  $('#stars').textContent = stars;
+  let lvl = LEVELS[0][1];
+  LEVELS.forEach(([min,name]) => { if (stars >= min) lvl = name; });
+  $('#level').textContent = lvl;
+}
+function confetti(){
+  const colors = ['#6d28d9','#db2777','#ea580c','#facc15','#0891b2','#16a34a'];
+  for (let i = 0; i < 40; i++){
+    const el = document.createElement('span');
+    el.className = 'conf';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = Math.random() * 0.4 + 's';
+    el.style.animationDuration = (1.6 + Math.random() * 0.9) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+}
+
+/* ---------- раздел 1: модель функции ---------- */
+const MODELS = [
+  {name:'double', fn:'double', code:'def double(x):\n    return x * 2',
+   run: v => Number(v) * 2, def:'7', ph:'Число, например 7', text:false, color:'#6d28d9'},
+  {name:'square', fn:'square', code:'def square(x):\n    return x * x',
+   run: v => Number(v) * Number(v), def:'5', ph:'Число, например 5', text:false, color:'#db2777'},
+  {name:'shout', fn:'shout', code:'def shout(text):\n    return text.upper() + "!"',
+   run: v => String(v).toUpperCase() + '!', def:'привет', ph:'Слово, например привет', text:true, color:'#ea580c'}
+];
+let mi = 0;
+function renderModelTabs(){
+  $('#mBtns').innerHTML = MODELS.map((m,i) =>
+    `<button class="tab ${i===mi?'on':''}" data-i="${i}">${m.name}()</button>`).join('');
+  document.querySelectorAll('#mBtns .tab').forEach(b => b.onclick = () => {
+    mi = +b.dataset.i;
+    $('#mIn').value = MODELS[mi].def; $('#mIn').placeholder = MODELS[mi].ph;
+    renderModelTabs(); runModel();
+  });
+}
+function runModel(){
+  const m = MODELS[mi];
+  const raw = $('#mIn').value.trim() || m.def;
+  const chip = $('#mChip'), out = $('#mOut');
+  if (!m.text && isNaN(Number(raw))){ out.textContent = 'нужно число'; out.className = 'val show'; return; }
+  const arg = m.text ? JSON.stringify(raw) : raw;
+  $('#mCode').textContent = m.code;
+  $('#mCall').textContent = `${m.fn}(${arg})`;
+  $('#mName').textContent = m.name;
+  $('#mBox').style.background = `linear-gradient(135deg, ${m.color}, #db2777)`;
+  const result = m.run(raw);
+  out.className = 'val'; out.textContent = '';
+  chip.className = 'val'; chip.textContent = raw; void chip.offsetWidth; chip.classList.add('show','in');
+  const box = $('#mBox');
+  box.classList.remove('work'); void box.offsetWidth; box.classList.add('work');
+  setTimeout(() => {
+    out.textContent = typeof result === 'number' ? String(result) : '"' + result + '"';
+    out.className = 'val out show';
+  }, 700);
+}
+$('#mGo').onclick = runModel;
+$('#mIn').addEventListener('keydown', e => { if (e.key === 'Enter') runModel(); });
+
+/* ---------- раздел 2: трассировка ---------- */
+const M0 = 'Основная программа';
+const S = (l, st, g, loc, t, out) => ({l, st, g, loc, t, out});
+const EXAMPLES = [
+{ title:'Приветствие', code:[
+  'def hello(name):',
+  '    message = "Привет, " + name',
+  '    return message',
+  '',
+  'answer = hello("Аня")',
+  'print(answer)'],
+  steps:[
+  S(4,[M0],{},null,'Python доходит до вызова hello("Аня") и переходит в тело функции. Программа ждёт результата.'),
+  S(0,[M0,'hello(name="Аня")'],{},{name:'Аня'},'Аргумент "Аня" попадает в коробочку name. Это параметр функции.'),
+  S(1,[M0,'hello(name="Аня")'],{},{name:'Аня'},'Склеиваем строки: "Привет, " + "Аня" = "Привет, Аня".'),
+  S(2,[M0,'hello(name="Аня")'],{},{name:'Аня', message:'Привет, Аня'},'Готовая строка лежит в коробочке message. Осталось вернуть её.'),
+  S(4,[M0],{answer:'Привет, Аня'},null,'Функция закончилась. Её коробочки name и message исчезли, а результат попал в answer.'),
+  S(5,[M0],{answer:'Привет, Аня'},null,'print показывает ответ на экране. Готово!','Привет, Аня')
+]},
+{ title:'Квадрат числа', code:[
+  'def square(x):',
+  '    return x * x',
+  '',
+  'a = square(3)',
+  'b = square(5)',
+  'print(a + b)'],
+  steps:[
+  S(3,[M0],{},null,'Первый вызов square(3). Python запоминает место возврата и уходит в функцию.'),
+  S(0,[M0,'square(x=3)'],{},{x:3},'Параметр x получает значение 3.'),
+  S(1,[M0,'square(x=3)'],{},{x:3},'Вычисляем x * x = 9.'),
+  S(3,[M0],{a:9},null,'Значение 9 возвращено и записано в a.'),
+  S(4,[M0],{a:9},null,'Второй вызов: square(5).'),
+  S(0,[M0,'square(x=5)'],{a:9},{x:5},'Новая локальная область, x = 5. Старого x здесь уже нет.'),
+  S(1,[M0,'square(x=5)'],{a:9},{x:5},'Вычисляем 5 * 5 = 25.'),
+  S(4,[M0],{a:9,b:25},null,'Значение 25 записано в b.'),
+  S(5,[M0],{a:9,b:25},null,'a + b = 9 + 25 = 34. Печатаем!','34')
+]},
+{ title:'Значения по умолчанию', code:[
+  'def greet(name="друг", punct="!"):',
+  '    return "Привет, " + name + punct',
+  '',
+  'print(greet("Миша"))',
+  'print(greet())',
+  'print(greet(punct="?"))'],
+  steps:[
+  S(3,[M0],{},null,'Первый вызов передаёт только имя. Для punct значение не передали, поэтому возьмём значение по умолчанию.'),
+  S(0,[M0,'greet(name="Миша")'],{},{name:'Миша', punct:'!'},'name получает "Миша", а punct получает "!" из определения.'),
+  S(1,[M0,'greet(name="Миша")'],{},{name:'Миша', punct:'!'},'Склеиваем: "Привет, " + "Миша" + "!".'),
+  S(3,[M0],{},null,'Функция вернула строку, print её вывел.','Привет, Миша!'),
+  S(4,[M0],{},null,'Второй вызов без аргументов: оба параметра берут значения по умолчанию.'),
+  S(0,[M0,'greet(name="друг", punct="!")'],{},{name:'друг', punct:'!'},'Обе коробочки заполнены значениями по умолчанию.'),
+  S(1,[M0,'greet(name="друг", punct="!")'],{},{name:'друг', punct:'!'},'Склеиваем: "Привет, друг!".'),
+  S(4,[M0],{},null,'Выводим результат.','Привет, друг!'),
+  S(5,[M0],{},null,'Третий вызов передаёт punct по имени. Имя name остаётся по умолчанию.'),
+  S(0,[M0,'greet(name="друг", punct="?")'],{},{name:'друг', punct:'?'},'punct получил "?" вместо "!".'),
+  S(1,[M0,'greet(name="друг", punct="?")'],{},{name:'друг', punct:'?'},'Склеиваем: "Привет, друг?".'),
+  S(5,[M0],{},null,'Выводим результат.','Привет, друг?')
+]},
+{ title:'Функция внутри функции', code:[
+  'def double(x):',
+  '    return x * 2',
+  '',
+  'def quadruple(x):',
+  '    return double(double(x))',
+  '',
+  'result = quadruple(3)',
+  'print(result)'],
+  steps:[
+  S(6,[M0],{},null,'Вызываем quadruple(3). Её тело само вызывает другую функцию.'),
+  S(3,[M0,'quadruple(x=3)'],{},{x:3},'x = 3. Сейчас выполнится return double(double(x)).'),
+  S(4,[M0,'quadruple(x=3)'],{},{x:3},'Сначала вычисляется внутренний вызов double(x), то есть double(3).'),
+  S(0,[M0,'quadruple(x=3)','double(x=3)'],{},{x:3},'Для double открывается своя локальная область.'),
+  S(1,[M0,'quadruple(x=3)','double(x=3)'],{},{x:3},'3 * 2 = 6. Это вернётся в quadruple.'),
+  S(4,[M0,'quadruple(x=3)'],{},{x:3},'Результат 6 становится аргументом внешнего вызова: double(6).'),
+  S(0,[M0,'quadruple(x=3)','double(x=6)'],{},{x:6},'Новая локальная область, x = 6.'),
+  S(1,[M0,'quadruple(x=3)','double(x=6)'],{},{x:6},'6 * 2 = 12.'),
+  S(6,[M0],{result:12},null,'quadruple(3) возвращает 12, значение записано в result.'),
+  S(7,[M0],{result:12},null,'Печатаем результат.','12')
+]},
+{ title:'Области видимости', code:[
+  'secret = "тайна"',
+  '',
+  'def tell():',
+  '    secret = "новая тайна"',
+  '    print("Внутри:", secret)',
+  '',
+  'tell()',
+  'print("Снаружи:", secret)'],
+  steps:[
+  S(0,[M0],{},null,'Глобальная переменная secret создаётся на уровне модуля.'),
+  S(0,[M0],{secret:'тайна'},null,'Глобальное значение: "тайна".'),
+  S(6,[M0],{secret:'тайна'},null,'Вызываем tell().'),
+  S(3,[M0,'tell()'],{secret:'тайна'},{secret:'новая тайна'},'Присваивание внутри функции создаёт ЛОКАЛЬНУЮ переменную secret. Глобальная не тронута!'),
+  S(4,[M0,'tell()'],{secret:'тайна'},{secret:'новая тайна'},'print видит локальную переменную.','Внутри: новая тайна'),
+  S(6,[M0],{secret:'тайна'},null,'Функция закончилась, её локальная область уничтожена.'),
+  S(7,[M0],{secret:'тайна'},null,'Глобальная переменная осталась прежней.','Снаружи: тайна')
+]},
+{ title:'Рекурсия: факториал', code:[
+  'def fact(n):',
+  '    if n <= 1:',
+  '        return 1',
+  '    return n * fact(n - 1)',
+  '',
+  'print(fact(3))'],
+  steps:[
+  S(5,[M0],{},null,'Вызываем fact(3).'),
+  S(0,[M0,'fact(n=3)'],{},{n:3},'Параметр n = 3.'),
+  S(1,[M0,'fact(n=3)'],{},{n:3},'Проверяем условие n <= 1. Оно ложно.'),
+  S(3,[M0,'fact(n=3)'],{},{n:3},'Чтобы вычислить 3 * fact(2), нужен fact(2). Текущий вызов ждёт.'),
+  S(0,[M0,'fact(n=3)','fact(n=2)'],{},{n:2},'Новый вызов со своей локальной областью: n = 2.'),
+  S(1,[M0,'fact(n=3)','fact(n=2)'],{},{n:2},'Условие ложно.'),
+  S(3,[M0,'fact(n=3)','fact(n=2)'],{},{n:2},'Нужен fact(1).'),
+  S(0,[M0,'fact(n=3)','fact(n=2)','fact(n=1)'],{},{n:1},'Новый вызов: n = 1.'),
+  S(1,[M0,'fact(n=3)','fact(n=2)','fact(n=1)'],{},{n:1},'Условие истинно: это базовый случай.'),
+  S(2,[M0,'fact(n=3)','fact(n=2)','fact(n=1)'],{},{n:1},'Возвращаем 1. Погружение закончено, начинается подъём.'),
+  S(3,[M0,'fact(n=3)','fact(n=2)'],{},{n:2},'fact(1) = 1, вычисляем 2 * 1 = 2.'),
+  S(3,[M0,'fact(n=3)'],{},{n:3},'fact(2) = 2, вычисляем 3 * 2 = 6.'),
+  S(5,[M0],{},null,'Печатаем результат.','6')
+]},
+{ title:'Список как аргумент', code:[
+  'def append_square(value, lst):',
+  '    lst.append(value * value)',
+  '    return lst',
+  '',
+  'data = [1, 2]',
+  'result = append_square(3, data)',
+  'print(data)',
+  'print(result is data)'],
+  steps:[
+  S(4,[M0],{},null,'Создаётся список data.'),
+  S(4,[M0],{data:[1,2]},null,'data ссылается на список [1, 2].'),
+  S(5,[M0],{data:[1,2]},null,'В функцию передаётся ссылка на тот же список. Копия не создаётся.'),
+  S(0,[M0,'append_square(value=3, lst=[1, 2])'],{data:[1,2]},{value:3, lst:[1,2]},'Параметр lst указывает на тот же объект, что и data.'),
+  S(1,[M0,'append_square(value=3, lst=[1, 2])'],{data:[1,2]},{value:3, lst:[1,2,9]},'lst.append(9) меняет сам список, а не его копию.'),
+  S(2,[M0,'append_square(value=3, lst=[1, 2])'],{data:[1,2]},{value:3, lst:[1,2,9]},'Функция возвращает ту же ссылку.'),
+  S(5,[M0],{data:[1,2,9], result:[1,2,9]},null,'И data, и result теперь указывают на один объект.'),
+  S(6,[M0],{data:[1,2,9], result:[1,2,9]},null,'Печатаем data.','[1, 2, 9]'),
+  S(7,[M0],{data:[1,2,9], result:[1,2,9]},null,'Проверяем, один ли это объект.','True')
+]}
+];
+let exIdx = 0, stepIdx = 0, playTimer = null;
+
+function renderTabs(){
+  $('#exTabs').innerHTML = EXAMPLES.map((e,i) =>
+    `<button class="tab ${i===exIdx?'on':''}" data-i="${i}">${esc(e.title)}</button>`).join('');
+  document.querySelectorAll('#exTabs .tab').forEach(b => b.onclick = () => {
+    exIdx = +b.dataset.i; stepIdx = 0; stopPlay(); renderTabs(); renderTrace();
+  });
+}
+const varsHTML = o => {
+  if (!o || !Object.keys(o).length) return '<div class="none">пусто</div>';
+  return Object.entries(o).map(([k,v]) => `<div class="var"><b>${esc(k)}</b> = ${esc(fmtVal(v))}</div>`).join('');
+};
+function renderTrace(){
+  const ex = EXAMPLES[exIdx], s = ex.steps[stepIdx], last = ex.steps.length - 1;
+  $('#codeBox').innerHTML = ex.code.map((line,i) =>
+    `<div class="ln ${s.l===i?'hl':''}"><span class="no">${i+1}</span><span class="tx">${esc(line)||'&nbsp;'}</span></div>`).join('');
+  $('#stack').innerHTML = s.st.slice().reverse().map((f,i) =>
+    `<div class="frame ${i===0?'top':''}">${i===0?'▶ ':''}${esc(f)}</div>`).join('');
+  $('#gVars').innerHTML = varsHTML(s.g);
+  $('#lVars').innerHTML = s.loc === null ? '<div class="none">функции сейчас нет</div>' : varsHTML(s.loc);
+  const outs = ex.steps.slice(0, stepIdx + 1).filter(x => x.out !== undefined).map(x => x.out);
+  $('#console').textContent = outs.length ? outs.join('\n') : '(пока тихо)';
+  $('#say').textContent = s.t;
+  $('#stepNo').textContent = `Шаг ${stepIdx+1} из ${last+1}`;
+  $('#bar').style.width = ((stepIdx+1)/(last+1)*100) + '%';
+  $('#prevBtn').disabled = stepIdx === 0;
+  $('#firstBtn').disabled = stepIdx === 0;
+  $('#nextBtn').disabled = stepIdx === last;
+  if (stepIdx === last && !ex.bonus){ ex.bonus = true; addStars(1); confetti(); }
+}
+function stopPlay(){ clearInterval(playTimer); playTimer = null; $('#playBtn').textContent = 'Авто'; }
+function nextStep(){
+  const last = EXAMPLES[exIdx].steps.length - 1;
+  if (stepIdx < last){ stepIdx++; renderTrace(); }
+  if (stepIdx >= last) stopPlay();
+}
+function prevStep(){ if (stepIdx > 0){ stepIdx--; renderTrace(); } }
+function togglePlay(){
+  if (playTimer){ stopPlay(); return; }
+  if (stepIdx >= EXAMPLES[exIdx].steps.length - 1) stepIdx = 0;
+  renderTrace();
+  playTimer = setInterval(nextStep, +$('#speed').value);
+  $('#playBtn').textContent = 'Пауза';
+}
+$('#nextBtn').onclick = () => { stopPlay(); nextStep(); };
+$('#prevBtn').onclick = () => { stopPlay(); prevStep(); };
+$('#firstBtn').onclick = () => { stopPlay(); stepIdx = 0; renderTrace(); };
+$('#playBtn').onclick = togglePlay;
+$('#speed').onchange = () => { if (playTimer){ stopPlay(); togglePlay(); } };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea,input,select')) return;
+  const r = document.getElementById('g2').getBoundingClientRect();
+  if (r.top > window.innerHeight || r.bottom < 0) return;
+  if (e.key === 'ArrowRight'){ stopPlay(); nextStep(); }
+  if (e.key === 'ArrowLeft'){ stopPlay(); prevStep(); }
+});
+
+/* ---------- раздел 3: квиз ---------- */
+const QUIZ = [
+ {q:'Что выведет программа?\n\ndef f(x):\n    x = x + 1\n    return x\n\na = 5\nprint(f(a), a)',
+  o:['6 6','6 5','5 5','Ошибка'], a:1,
+  why:'Внутри f имя x получает новое значение 6, но переменная a снаружи остаётся 5. Присваивание внутри функции не меняет внешнюю переменную.'},
+ {q:'Что выведет программа?\n\ndef f(x):\n    print(x)\n\ny = f(2)\nprint(y)',
+  o:['2, затем 2','2, затем None','None, затем 2','Ошибка'], a:1,
+  why:'print выводит 2. В функции нет return, поэтому она возвращает None, и y получает именно None.'},
+ {q:'Чем отличаются параметр и аргумент?',
+  o:['Параметр — значение при вызове, аргумент — имя в заголовке def','Аргумент — значение при вызове, параметр — имя в заголовке def','Это одно и то же','Аргумент всегда строка'], a:1,
+  why:'Параметр — имя в определении функции. Аргумент — конкретное значение, которое передают при вызове.'},
+ {q:'Что выведет программа?\n\ndef add(a, b=10):\n    return a + b\n\nprint(add(b=2, a=1))',
+  o:['Ошибка','1','3','12'], a:2,
+  why:'Аргументы переданы по имени: a = 1, b = 2. Результат 1 + 2 = 3.'},
+ {q:'Что выведет программа?\n\nx = 1\ndef f():\n    x = 2\n    return x\nf()\nprint(x)',
+  o:['1','2','Ошибка','None'], a:0,
+  why:'Присваивание x = 2 внутри f создаёт локальную переменную. Глобальная x остаётся равной 1.'},
+ {q:'Что выведет программа?\n\ndef f(lst=[]):\n    lst.append(1)\n    return len(lst)\n\nf()\nprint(f())',
+  o:['1','2','0','Ошибка'], a:1,
+  why:'Значение по умолчанию [] создаётся один раз при определении функции. Второй вызов работает с тем же списком, в котором уже есть элемент.'},
+ {q:'Что выведет программа?\n\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\n\nprint(f(3))',
+  o:['3','6','0','Ошибка: бесконечная рекурсия'], a:1,
+  why:'f(3) = 3 + f(2) = 3 + 2 + f(1) = 3 + 2 + 1 + f(0) = 6.'}
+];
+let quizRight = 0, quizAnswered = 0;
+function renderQuiz(){
+  $('#quiz').innerHTML = QUIZ.map((item,qi) => {
+    const parts = item.q.split('\n');
+    const head = parts[0];
+    const code = parts.slice(1).join('\n').trim();
+    return `
+    <div class="q">
+      <b>${qi+1}.</b> ${esc(head)}
+      ${code ? `<pre>${esc(code)}</pre>` : ''}
+      <div class="opts">${item.o.map((o,oi) =>
+        `<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
+      <div class="why" id="w${qi}"></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.q, +b.dataset.o));
+}
+function answer(qi, oi){
+  const item = QUIZ[qi];
+  const btns = document.querySelectorAll(`.opt[data-q="${qi}"]`);
+  if (btns[0].disabled) return;
+  btns.forEach(b => b.disabled = true);
+  btns[item.a].classList.add('ok');
+  const ok = oi === item.a;
+  if (!ok) btns[oi].classList.add('bad');
+  $('#w'+qi).innerHTML = (ok ? '<b class="done">Верно!</b> ' : '<b>Почти.</b> ') + esc(item.why);
+  quizAnswered++;
+  if (ok){ quizRight++; addStars(1); confetti(); }
+  if (quizAnswered === QUIZ.length){
+    const box = $('#quizScore'); box.style.display = 'block';
+    const msg = quizRight === QUIZ.length ? 'Безупречно! Вы разобрались в тонкостях функций.' :
+                quizRight >= 4 ? 'Отличный результат. Разберите ошибки по объяснениям.' :
+                'Перечитайте раздел 2 и пройдите квиз ещё раз: всё объяснено по шагам.';
+    box.innerHTML = `<b>Результат: ${quizRight} из ${QUIZ.length}.</b> ${msg}`;
+  }
+}
+
+/* ---------- раздел 4: практикум ---------- */
+const CHALLENGES = [
+ {t:'Маска карты',
+  sig:'def mask_card(card):',
+  goal:'Скрыть номер банковской карты, оставив видимыми только последние четыре цифры.',
+  input:'card: строка из 16 цифр, например "1234567812345678".',
+  rules:['Замените все цифры, кроме последних четырёх, на символ *.','Последние четыре цифры оставьте без изменений.','Длина результата равна длине исходной строки.'],
+  hint:'Строку можно умножить на число: "*" * 12 даёт 12 звёздочек. Срез card[-4:] даёт последние четыре символа.',
+  examples:[['mask_card("1234567812345678")','"************5678"']]},
+ {t:'Надёжность пароля',
+  sig:'def password_strength(pw):',
+  goal:'Определить, насколько надёжен пароль.',
+  input:'pw: строка с паролем.',
+  rules:['Если длина пароля меньше 8 символов, верните "слабый".','Если длина не меньше 12, в пароле есть хотя бы одна цифра и хотя бы одна заглавная буква, верните "сильный".','Во всех остальных случаях верните "средний".'],
+  hint:'Проверьте каждый символ строки: у символа есть методы isdigit() и isupper().',
+  examples:[['password_strength("abc")','"слабый"'],['password_strength("password")','"средний"'],['password_strength("Password123456")','"сильный"']]},
+ {t:'Камень, ножницы, бумага',
+  sig:'def rps_winner(a, b):',
+  goal:'Определить победителя в игре «Камень, ножницы, бумага» для двух игроков.',
+  input:'a и b: выбор первого и второго игрока, строки "камень", "ножницы" или "бумага".',
+  rules:['Камень побеждает ножницы.','Ножницы побеждают бумагу.','Бумага побеждает камень.','Если выборы одинаковы, верните "ничья".','Если выигрывает первый игрок, верните "первый", если второй, верните "второй".'],
+  hint:'Удобно сначала проверить ничью, а затем три варианта победы первого игрока.',
+  examples:[['rps_winner("камень", "ножницы")','"первый"'],['rps_winner("бумага", "ножницы")','"второй"'],['rps_winner("камень", "камень")','"ничья"']]},
+ {t:'Заказ кофе',
+  sig:'def make_coffee(size="средний", sugar=False):',
+  goal:'Составить текст заказа кофе.',
+  input:'size: размер строкой, по умолчанию "средний". sugar: True или False, по умолчанию False.',
+  rules:['Сделайте первую букву размера заглавной: "большой" превращается в "Большой".','Добавьте слово "кофе".','Если sugar равно True, добавьте "с сахаром", иначе добавьте "без сахара".','Верните получившуюся строку.'],
+  hint:'Метод capitalize() делает первую букву строки заглавной.',
+  examples:[['make_coffee("большой", True)','"Большой кофе с сахаром"'],['make_coffee()','"Средний кофе без сахара"']]},
+ {t:'Никнейм',
+  sig:'def create_nickname(name, number=0):',
+  goal:'Создать никнейм из имени и числа.',
+  input:'name: строка с именем. number: целое число, по умолчанию 0.',
+  rules:['Если number не равно 0, соедините имя и число в одну строку.','Если number равно 0, верните только имя.'],
+  hint:'Число нужно превратить в строку функцией str(), прежде чем соединять его с именем знаком +.',
+  examples:[['create_nickname("Dragon", 7)','"Dragon7"'],['create_nickname("Dragon")','"Dragon"']]},
+ {t:'Бой: урон',
+  sig:'def battle_damage(attack, armor, crit=False):',
+  goal:'Посчитать урон от удара в игровом бою.',
+  input:'attack: сила атаки. armor: броня цели. crit: критический ли удар, по умолчанию False.',
+  rules:['Базовый урон равен attack.','Если crit равно True, урон удваивается.','Из урона вычитается броня.','Если получилось отрицательное число, верните 0.'],
+  hint:'Порядок важен: сначала удвоение, потом вычитание брони.',
+  examples:[['battle_damage(10, 3)','7'],['battle_damage(10, 3, True)','17'],['battle_damage(2, 5)','0']]},
+ {t:'Второе по величине',
+  sig:'def find_second_largest(numbers):',
+  goal:'Найти второе по величине уникальное число в списке.',
+  input:'numbers: список целых чисел.',
+  rules:['Одинаковые числа считаются одним: в списке [8, 8] есть только одно число 8.','Найдите второе по величине число среди уникальных значений.','Если уникальных значений меньше двух, верните None.'],
+  hint:'Превратите список в множество с помощью set(), чтобы убрать повторы, и отсортируйте результат.',
+  examples:[['find_second_largest([5, 8, 2, 8, 10])','8  (уникальные значения: 2, 5, 8, 10)'],['find_second_largest([5, 5])','None']]},
+ {t:'Цензура',
+  sig:'def censor_text(text, bad_words):',
+  goal:'Заменить запрещённые слова в тексте на ***.',
+  input:'text: строка, слова в которой разделены пробелами. bad_words: список запрещённых слов.',
+  rules:['Разбейте текст на слова по пробелам.','Если слово совпадает с одним из запрещённых без учёта регистра, замените его на ***.','Остальные слова оставьте как есть и соберите текст обратно через пробелы.'],
+  hint:'Метод lower() переводит строку в нижний регистр, split() разбивает строку на слова, join() собирает слова обратно.',
+  examples:[['censor_text("Это Плохое слово", ["плохое"])','"Это *** слово"']]},
+ {t:'Школьная столовая',
+  sig:'def canteen_order(dishes, drink="компот"):',
+  goal:'Посчитать стоимость заказа в столовой и составить чек.',
+  input:'dishes: список названий блюд. drink: название напитка, по умолчанию "компот".',
+  prices:'Блюда: пицца 300, булочка 50, суп 120, салат 90. Напитки: компот 40, сок 60, чай 30.',
+  rules:['Сложите цены всех блюд из списка.','Если блюд больше трёх, уменьшите сумму блюд на 10%.','Прибавьте цену напитка.','Верните строку вида: Заказ: <блюда через запятую>; напиток: <напиток>. Итого: <сумма> руб.','Если скидка действует, добавьте перед словом «Итого» фразу «Скидка 10%.».'],
+  hint:'Цены удобно хранить в словарях: блюда и напитки отдельно.',
+  examples:[['canteen_order(["пицца", "булочка", "суп"], "сок")','"Заказ: пицца, булочка, суп; напиток: сок. Итого: 530 руб."'],['canteen_order(["пицца", "булочка", "суп", "салат"])','"Заказ: пицца, булочка, суп, салат; напиток: компот. Скидка 10%. Итого: 544 руб."']]},
+ {t:'Зомби-апокалипсис',
+  sig:'def zombie_apocalypse(survivors, food, days):',
+  goal:'Смоделировать, как группа выживших расходует запасы еды в лагере.',
+  input:'survivors: число выживших. food: запас еды. days: количество дней.',
+  rules:['Повторите описанные ниже действия для каждого из days дней.','Каждый выживший съедает одну единицу еды в день.','Если еды хватает на всех, все едят: еда уменьшается на число выживших.','Если еды меньше, чем выживших, накормлены только те, кому хватило еды. Остальные уходят из лагеря, а еда становится 0.','В конце верните кортеж (оставшиеся выжившие, оставшаяся еда).'],
+  hint:'Если еды не хватило на всех, накормлено столько людей, сколько было еды.',
+  examples:[['zombie_apocalypse(5, 12, 3)','(2, 0)  День 1: еда 12 → 7. День 2: еда 7 → 2. День 3: еды 2 при 5 выживших, накормлено 2, ушли 3, выживших 2, еда 0.'],['zombie_apocalypse(3, 10, 2)','(3, 4)']]}
+];
+
+function renderTasks(){
+  const esc2 = esc;
+  $('#tasks').innerHTML = CHALLENGES.map((c,i) => `
+    <div class="q">
+      <b>Задача ${i+1}. ${esc2(c.t)}</b>
+      <p style="margin:10px 0 6px"><b>Что нужно сделать:</b> ${esc2(c.goal)}</p>
+      <div class="codebox" style="padding:10px 12px">${esc2(c.sig)}</div>
+      <p style="margin:10px 0 6px"><b>Входные данные:</b> ${esc2(c.input)}</p>
+      ${c.prices ? `<p style="margin:6px 0"><b>Цены:</b> ${esc2(c.prices)}</p>` : ''}
+      <p style="margin:10px 0 4px"><b>Что должна делать функция:</b></p>
+      <ol style="margin:0 0 8px 20px;padding:0">${c.rules.map(r => `<li style="margin:3px 0">${esc2(r)}</li>`).join('')}</ol>
+      <p class="hint" style="margin:6px 0"><b>Подсказка:</b> ${esc2(c.hint)}</p>
+      <p style="margin:10px 0 4px"><b>Примеры:</b></p>
+      <ul style="margin:0 0 0 20px;padding:0;list-style:none">${c.examples.map(([call,res]) =>
+        `<li style="margin:4px 0"><code>${esc2(call)}</code> → <code>${esc2(res)}</code></li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+/* ---------- старт ---------- */
+renderModelTabs();
+runModel();
+renderTabs();
+renderTrace();
+renderQuiz();
+renderTasks();
+</script>
+</body>
+</html>
