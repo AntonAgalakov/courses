@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Работа с файлами в Python</title>
+<meta name="claude:search" content="Интерактивный урок Python о работе с текстовыми файлами">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#1e1b3a;--muted:#5f5a7a;--acc:#6d28d9;--acc2:#0891b2;--pink:#db2777;--orange:#ea580c;--green:#16a34a;--yellow:#facc15;--line:#e4e0f5;--code:#161433}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#6d28d9,#db2777 55%,#ea580c);color:#fff;padding:44px 20px 52px;position:relative;overflow:hidden}
+header .wrap{max-width:1020px;margin:0 auto;position:relative;z-index:1}
+header h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0 0 16px;max-width:700px;font-size:17px;opacity:.95}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;font-weight:700}
+.badge .star{color:var(--yellow);font-size:20px}
+.blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);z-index:0}
+nav{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 10px rgba(30,27,58,.08);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--acc);font-weight:700;padding:7px 13px;border-radius:999px;font-size:14px}
+nav a:hover{background:#ede9fe}
+main{max-width:1020px;margin:0 auto;padding:22px 16px 80px}
+section{background:var(--card);border-radius:20px;padding:28px;margin:22px 0;box-shadow:0 6px 24px rgba(30,27,58,.07)}
+h2{font-size:26px;margin:0 0 4px}
+.chapter{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:16px}
+h3{margin:22px 0 8px;font-size:19px;color:var(--acc)}
+code{font-family:Consolas,Menlo,"Courier New",monospace;background:#ede9fe;color:#4c1d95;padding:1px 6px;border-radius:5px;font-size:.95em}
+.codebox{background:var(--code);color:#e9e5ff;border-radius:14px;padding:16px 18px;font-family:Consolas,Menlo,monospace;font-size:15px;overflow-x:auto;white-space:pre}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;background:var(--acc);color:#fff;box-shadow:0 4px 0 #4c1d95;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4c1d95}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.o{background:var(--orange);box-shadow:0 4px 0 #9a3412}
+.btn.o:active{box-shadow:0 1px 0 #9a3412}
+.btn.t{background:var(--acc2);box-shadow:0 4px 0 #155e75}
+.btn.t:active{box-shadow:0 1px 0 #155e75}
+.btn.g{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 2px #c4b5fd}
+.btn.g:active{box-shadow:inset 0 0 0 2px #c4b5fd}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);transition:all .15s}
+.tab:hover{border-color:#c4b5fd}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{border-radius:16px;padding:16px;background:linear-gradient(160deg,#fff,#faf5ff);border:2px solid var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-3px) rotate(-.4deg)}
+.card .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-bottom:8px;font-size:18px}
+.card b{font-size:16px}
+.callout{background:linear-gradient(120deg,#fef9c3,#fff7ed);border-left:6px solid var(--yellow);border-radius:12px;padding:12px 16px;margin:16px 0}
+.say{background:#ecfeff;border:2px dashed var(--acc2);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}
+.say b{color:var(--acc2)}
+table.modes{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.modes th,table.modes td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.modes th{background:#faf5ff}
+/* trace */
+.trace{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:820px){.trace{grid-template-columns:1fr}}
+#codeBox{background:var(--code);border-radius:14px;padding:12px 8px;min-height:200px}
+.ln{display:flex;gap:10px;padding:4px 8px;border-radius:8px;transition:background .25s,transform .25s;font-family:Consolas,Menlo,monospace;font-size:15px;color:#e9e5ff}
+.ln.hl{background:#6d28d9;transform:translateX(6px);box-shadow:0 0 0 2px #c4b5fd inset}
+.ln .no{color:#8b84b0;min-width:20px;text-align:right;user-select:none}
+.ln .tx{white-space:pre}
+.side{display:flex;flex-direction:column;gap:10px}
+.box{background:#faf9ff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.frame{background:#fff;border:2px solid #ddd6fe;border-radius:8px;padding:5px 10px;margin:4px 0;font-family:Consolas,Menlo,monospace;font-size:14px;transition:all .3s}
+.frame.top{border-color:var(--pink);background:#fdf2f8;font-weight:700;transform:translateX(4px)}
+.var{font-family:Consolas,Menlo,monospace;font-size:15px;padding:2px 0}
+.var b{color:var(--pink)}
+.none{color:var(--muted);font-size:14px}
+.fname{font-family:Consolas,Menlo,monospace;font-size:14px;font-weight:700;color:var(--acc2);margin-bottom:6px}
+.fline{font-family:Consolas,Menlo,monospace;font-size:14px;padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--line);margin:3px 0;transition:all .3s}
+.fline.cur{background:#dbeafe;border-color:var(--acc2);font-weight:700}
+#console{font-family:Consolas,Menlo,monospace;background:var(--code);color:#86efac;border-radius:10px;padding:10px;min-height:44px;white-space:pre-wrap;font-size:15px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--pink),var(--orange));transition:width .3s}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #c4b5fd}
+.hint{font-size:14px;color:var(--muted)}
+/* quiz */
+.q{border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.q pre{white-space:pre-wrap;margin:8px 0;font-family:Consolas,Menlo,monospace;background:var(--code);color:#e9e5ff;padding:10px 12px;border-radius:10px;font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.opt.ok{background:#dcfce7;border-color:var(--green)}
+.opt.bad{background:#fee2e2;border-color:#dc2626}
+.why{margin-top:10px;font-size:15px;color:var(--muted)}
+.done{color:var(--green);font-weight:800}
+/* practice */
+.filebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.filebar .hint{margin-left:4px}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+pre.filepre{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:260px;overflow:auto;font-family:Consolas,Menlo,monospace;font-size:13px;white-space:pre}
+pre.ans{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-family:Consolas,Menlo,monospace;font-size:14px;white-space:pre-wrap}
+/* cheat */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cheat div{border-radius:14px;padding:14px;background:linear-gradient(160deg,#ecfeff,#fff);border:2px solid #a5f3fc}
+.final{text-align:center;background:linear-gradient(135deg,#fde68a,#fbcfe8,#c4b5fd);border-radius:20px;padding:30px 20px;margin-top:22px}
+.final h2{font-size:30px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;z-index:999;animation:fall 2s linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="blob" style="width:220px;height:220px;right:-60px;top:-70px"></span>
+  <span class="blob" style="width:140px;height:140px;left:-40px;bottom:-50px"></span>
+  <div class="wrap">
+    <h1>Работа с файлами в Python</h1>
+  </div>
+</header>
+
+<nav>
+  <a href="#g1">1. Теория</a>
+  <a href="#g2">2. Пошаговый разбор</a>
+  <a href="#g3">3. Квиз</a>
+  <a href="#g4">4. Практикум</a>
+  <a href="#g5">5. Итоги</a>
+</nav>
+
+<main>
+
+<!-- ============ РАЗДЕЛ 1 ============ -->
+<section id="g1">
+  <div class="chapter">Раздел 1</div>
+  <h2>Как Python работает с файлами</h2>
+  <p class="lead">Программа не хранит данные вечно: переменные исчезают после завершения. Чтобы сохранить информацию, её записывают в файл на диске, а при следующем запуске читают обратно.</p>
+
+  <div class="cards">
+    <div class="card"><div class="ic" style="background:#db2777">1</div><b>Открыть</b><br>Функция <code>open()</code> возвращает объект файла, с которым дальше работаем.</div>
+    <div class="card"><div class="ic" style="background:#ea580c">2</div><b>Обработать</b><br>Читаем строки или записываем новые. Программа работает с текстом так же, как со строками.</div>
+    <div class="card"><div class="ic" style="background:#0891b2">3</div><b>Закрыть</b><br>Блок <code>with</code> закрывает файл автоматически, даже если в программе случилась ошибка.</div>
+  </div>
+
+  <h3>Режимы открытия</h3>
+  <table class="modes">
+    <tr><th>Режим</th><th>Что делает</th><th>Если файла нет</th></tr>
+    <tr><td><code>"r"</code> (read)</td><td>Только чтение. Содержимое файла не меняется</td><td>Ошибка <code>FileNotFoundError</code></td></tr>
+    <tr><td><code>"w"</code> (write)</td><td>Запись. Старое содержимое полностью стирается</td><td>Файл создаётся</td></tr>
+    <tr><td><code>"a"</code> (append)</td><td>Добавление. Новые строки дописываются в конец</td><td>Файл создаётся</td></tr>
+  </table>
+
+  <h3>Блок with: открываем и закрываем файл</h3>
+  <div class="codebox">with open("students.txt", encoding="utf-8") as f:
+    for line in f:
+        name, grade = line.strip().split(";")
+        print(name, grade)</div>
+  <div class="callout"><b>Обратите внимание:</b> параметр <code>encoding="utf-8"</code> указывает, что текст записан в кодировке UTF-8. Без него русские буквы могут отображаться неверно.</div>
+
+  <h3>Чтение и запись</h3>
+  <div class="cards">
+    <div class="card"><b><code>f.read()</code></b><br>Возвращает весь текст одной строкой, включая символы перевода строки <code>\n</code>.</div>
+    <div class="card"><b><code>f.readline()</code></b><br>Возвращает одну строку. При каждом вызове читается следующая.</div>
+    <div class="card"><b><code>f.readlines()</code></b><br>Возвращает список всех строк. Каждая строка заканчивается на <code>\n</code>.</div>
+    <div class="card"><b><code>f.write(text)</code></b><br>Записывает строку в файл. Перевод строки <code>\n</code> нужно добавлять вручную.</div>
+  </div>
+
+  <div class="callout"><b>Частая ошибка:</b> строка из файла содержит <code>\n</code> в конце. Перед сравнением или преобразованием в число используйте <code>strip()</code>. Разделить строку по символу можно методом <code>split(";")</code>.</div>
+</section>
+
+<!-- ============ РАЗДЕЛ 2 ============ -->
+<section id="g2">
+  <div class="chapter">Раздел 2</div>
+  <h2>Смотрим, как работает файл</h2>
+  <p class="lead">Жмите «Вперёд», «Назад» или «Авто». Справа показано содержимое файла: подсвечена текущая строка, а при записи видно, что появляется в файле.</p>
+
+  <div class="tabs" id="exTabs"></div>
+
+  <div class="trace">
+    <div>
+      <div id="codeBox"></div>
+      <div class="say"><b>Комментарий:</b> <span id="say"></span></div>
+    </div>
+    <div class="side">
+      <div class="box"><h4>Стек вызовов</h4><div id="stack"></div></div>
+      <div class="box"><h4>Файл на диске</h4><div id="fileBox"></div></div>
+      <div class="box"><h4>Переменные</h4><div id="vars"></div></div>
+      <div class="box"><h4>Вывод на экран</h4><div id="console"></div></div>
+    </div>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div class="controls">
+    <button class="btn g" id="firstBtn">В начало</button>
+    <button class="btn g" id="prevBtn">Назад</button>
+    <button class="btn" id="nextBtn">Вперёд</button>
+    <button class="btn t" id="playBtn">Авто</button>
+    <label class="hint">Скорость
+      <select id="speed">
+        <option value="1600">медленно</option>
+        <option value="1000" selected>обычно</option>
+        <option value="500">быстро</option>
+      </select>
+    </label>
+    <span class="hint" id="stepNo" style="margin-left:auto;font-weight:700"></span>
+  </div>
+</section>
+
+<!-- ============ РАЗДЕЛ 3 ============ -->
+<section id="g3">
+  <div class="chapter">Раздел 3</div>
+  <h2>Квиз: вопросы про файлы</h2>
+  <p class="lead">За каждый верный ответ — звезда. После ответа появится объяснение.</p>
+  <div id="quiz"></div>
+  <div id="quizScore" class="callout" style="display:none"></div>
+</section>
+
+<!-- ============ РАЗДЕЛ 4 ============ -->
+<section id="g4">
+  <div class="chapter">Раздел 4</div>
+  <h2>Практикум с файлами</h2>
+  <p class="lead">Скачайте файлы нужной задачи и положите их в папку рядом с программой. В каждой задаче пример из условия показывает формат данных. Ответ для проверки относится к файлам практикума, поэтому откройте его, когда решите задачу.</p>
+  <div id="tasks"></div>
+</section>
+
+<!-- ============ РАЗДЕЛ 5 ============ -->
+<section id="g5">
+  <div class="chapter">Итоги</div>
+  <h2>Шпаргалка</h2>
+  <div class="cheat">
+    <div><b>Открыть</b><br><code>open("имя.txt", "r", encoding="utf-8")</code>. Режим по умолчанию — <code>"r"</code></div>
+    <div><b>Закрыть</b><br>Используйте <code>with open(...) as f:</code>. Файл закроется сам</div>
+    <div><b>Читать</b><br><code>f.read()</code> — весь текст, <code>f.readlines()</code> — список строк, <code>for line in f</code> — построчно</div>
+    <div><b>Писать</b><br><code>f.write(text)</code>. В режиме <code>"w"</code> файл стирается, в <code>"a"</code> дописывается</div>
+    <div><b>Очистить строку</b><br><code>line.strip()</code> убирает <code>\n</code> по краям, <code>line.split(";")</code> делит по символу</div>
+    <div><b>Ошибка файла</b><br><code>FileNotFoundError</code> возникает, если читаемого файла нет</div>
+  </div>
+</section>
+
+</main>
+
+
+<script>
+/* ---------- файлы для практикума ---------- */
+const FILES = {"names.txt": "Аня\nМиша\nКатя\nДима\nЛиза\nКостя\nОля\nАртём\n", "note.txt": "лотс и дас\nамам алым умар\nапмал ан енко\nагинк ан еклоп\nретев в елоп\nацитп ан ектев\nйач с мономил\nалокш у икер\n", "spell.txt": "пирог и кот\nстол и сад\nмама мыла раму\nлампа на окне\nшкола у реки\nежик в тумане\nчай с лимоном\nкнига на полке\nветер в поле\nптица на ветке\nсолнце над домом\nдом у дороги\n", "riddle.txt": "Зимой и летом одним цветом,\nКто в море не был, тот и в речке не был,\nЗелёный, а не лес,\nЛетит, а не птица,\nНе звери, а кусаются,\nЧто за загадка - ответ простой, подумайте.\n", "poem.txt": "Солнце встало над рекой,\nПтицы пели у ворот,\nМы с друзьями шли домой\nЧерез луг и через лес.\nВетер шуршал в тёплой траве,\nОблака плыли над полем,\nНа мостике у сосны\nМы считали круги от рыб,\nА потом пришёл вечер,\nИ зажглись огни в окнах,\nМама звала нас к столу,\nКонец дня был тихим и добрым.\n", "steps.txt": "5\n9\n7\n11\n5\n9\n13\n11\n9\n12\n8\n13\n15\n7\n7\n4\n5\n14\n5\n1\n", "b.txt": "три\nвосемь\nдевять\nдесять\n", "file6.txt": "Анна 11.6\nМария 10.3\nЕлизавета 9.1\nДарья 8.4\nАнастасия 7.7\nВиктория 6.6\nПолина 5.9\nКсения 5.2\nСофья 4.8\nАлиса 4.1\nУльяна 3.7\nВероника 3.2\nЕкатерина 2.9\nТатьяна 2.4\nОльга 2.0\n", "farm.txt": "Петух: кукареку\nКорова: му\nУтка: кря\nОвца: бе\nКоза: ме-ме\nГусь: га-га\nЛошадь: иго-го\nСобака: гав\n", "zoo.txt": "Кошка: мяу\nСобака: гав\nКорова: му\nПетух: кукареку\nУтка: кря\nОвца: бе\nГусь: га-га\nЛошадь: иго-го\n", "team_guesses.txt": "4\n12\n10\n", "chat.txt": "Сегодня контрольная, мне страшно :(\nВсё супер :) :)\nЯ сделал, могу скинуть :)\nЯ сделал, могу скинуть :)\nОпять дождь :(\nГоу в столовую :)\nСегодня контрольная, мне страшно :(\nСпасибо большое!\nДавайте в библиотеку :)\nДавайте в библиотеку :)\nЯ сделал, могу скинуть :)\nНе успеваю дописать :(\nЗавтра принесу учебник\nДавайте в библиотеку :)\nЯ сделал, могу скинуть :)\nГоу в столовую :)\nНу наконец-то выходные!\nЗавтра принесу учебник\nЗавтра принесу учебник\nКто сделал задачу номер три?\nЗавтра принесу учебник\nЗавтра принесу учебник\nДавайте в библиотеку :)\nКто сделал задачу номер три?\nСпасибо большое!\nПривет, как дела? :)\nДавайте в библиотеку :)\nСегодня контрольная, мне страшно :(\nСегодня контрольная, мне страшно :(\nКуда идём после уроков?\n", "file5.txt": "Александр 12.4\nМаксим 10.1\nИван 9.8\nДмитрий 9.2\nАндрей 8.7\nАртём 7.5\nМихаил 6.9\nНикита 5.8\nЕгор 4.6\nИлья 4.2\nТимофей 3.9\nЛев 3.1\nГлеб 2.8\nПавел 2.5\nРоман 2.2\n", "prices.txt": "молоко 90\nхлеб 40\nяблоко 25\nсыр 210\nмасло 120\nкефир 75\nвода 30\nпеченье 65\n", "scooter.txt": "Саша 38\nЛена 55\nМиша 57\nОля 49\nКоля 56\nНастя 50\nДима 57\nКатя 52\n", "template.txt": "Привет, [ИМЯ]! Приходи на праздник.\n", "race.txt": "Тортилла 42\nКругляш 58\nКрушка 48\nПанцирь 47\nМедляна 45\nПолзун 57\nБыстрик 33\nЧерепаха 43\n", "menu.txt": "pizza 300\ntea 80\nburger 180\nsalad 120\nsoup 150\ncake 110\njuice 90\nbread 35\n", "class_chat.txt": "Всем привет, сегодня собираемся в библиотеке\nКто уже сделал задачу про файлы?\nЯ только начал, хаха\nНу ты даёшь хаха хаха\nНе хочу ещё одну контрольную\nКстати, я нашёл ошибку в условии, хаха\nНапишите, когда будете готовы\nСпасибо за помощь!\nРебята, кто идёт на кружок?\nХаха, у меня та же проблема\nДавайте сделаем вместе\nОк, жду вас у входа\nКто-нибудь видел мой учебник?\nНашёл, лежал под партой\nХаха, это было смешно\nЗавтра будет проверка тестов\nЛадно, пойду пить чай\nУвидимся на перемене\n", "order.txt": "tea\nbread\npizza\nbread\ncake\nsalad\njuice\nsoup\ncake\ncake\njuice\ntea\ncake\ntea\nsoup\nsoup\nbread\nburger\nsoup\npizza\ncake\ncake\nbread\njuice\ntea\n", "cart.txt": "печенье\nвода\nмасло\nвода\nпеченье\nмолоко\nсыр\nяблоко\nмолоко\nхлеб\nвода\nпеченье\nяблоко\nпеченье\nсыр\n", "a.txt": "раз\nдва\nчетыре\nпять\nшесть\nсемь\n"};
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtVal = v => {
+  if (Array.isArray(v)) return '[' + v.map(x => JSON.stringify(x)).join(', ') + ']';
+  if (typeof v === 'string') return JSON.stringify(v);
+  return String(v);
+};
+
+/* ---------- звёзды и конфетти ---------- */
+let stars = 0;
+const LEVELS = [[0,'Новичок'],[3,'Ученик'],[6,'Практик'],[9,'Мастер файлов']];
+function addStars(n){
+  stars += n;
+  $('#stars').textContent = stars;
+  let lvl = LEVELS[0][1];
+  LEVELS.forEach(([min,name]) => { if (stars >= min) lvl = name; });
+  $('#level').textContent = lvl;
+}
+function confetti(){
+  const colors = ['#6d28d9','#db2777','#ea580c','#facc15','#0891b2','#16a34a'];
+  for (let i = 0; i < 40; i++){
+    const el = document.createElement('span');
+    el.className = 'conf';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = Math.random() * 0.4 + 's';
+    el.style.animationDuration = (1.6 + Math.random() * 0.9) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+}
+
+/* ---------- пошаговый разбор ---------- */
+const M0 = 'Основная программа';
+const S = (l, st, g, loc, t, out, file) => ({l, st, g, loc, t, out, file: file || null});
+const F = (name, mode, lines, cur, open = true) => ({name, mode, lines, cur, open});
+const EXAMPLES = [
+{ title:'Чтение построчно', code:[
+  'with open("students.txt", encoding="utf-8") as f:',
+  '    for line in f:',
+  '        name, grade = line.strip().split(";")',
+  '        print(name, grade)'],
+  steps:[
+  S(0,[M0],{},null,'Открываем файл в режиме "r" (чтение). Блок with закроет файл сам, когда выполнение выйдет из него.',null,F('students.txt','r',['Анна;5','Борис;4'],-1)),
+  S(1,[M0],{},null,'Цикл for перебирает файл построчно. Первая строка попадает в переменную line.',null,F('students.txt','r',['Анна;5','Борис;4'],0)),
+  S(2,[M0],{line:'Анна;5\n'},null,'В строке есть символ перевода строки \\n. Метод strip() его убирает, а split(";") делит строку на части.',null,F('students.txt','r',['Анна;5','Борис;4'],0)),
+  S(3,[M0],{line:'Анна;5\n', name:'Анна', grade:'5'},null,'Имя и оценка получили значения. Оценка здесь текст "5", а не число.',null,F('students.txt','r',['Анна;5','Борис;4'],0)),
+  S(3,[M0],{name:'Анна', grade:'5'},null,'print выводит строку на экран.','Анна 5',F('students.txt','r',['Анна;5','Борис;4'],0)),
+  S(2,[M0],{line:'Борис;4\n'},null,'Цикл перешёл к следующей строке файла.',null,F('students.txt','r',['Анна;5','Борис;4'],1)),
+  S(3,[M0],{name:'Борис', grade:'4'},null,'Имя Борис, оценка 4. Печатаем.','Анна 5\nБорис 4',F('students.txt','r',['Анна;5','Борис;4'],1)),
+  S(0,[M0],{},null,'Строки закончились, блок with завершён. Файл закрыт автоматически.',null,F('students.txt','r',['Анна;5','Борис;4'],-1,false))
+]},
+{ title:'Запись: режим "w"', code:[
+  'with open("report.txt", "w", encoding="utf-8") as f:',
+  '    f.write("Отчёт\\n")',
+  '    f.write("Учеников: 2\\n")',
+  '',
+  'print("Файл записан")'],
+  steps:[
+  S(0,[M0],{},null,'Режим "w" сначала стирает содержимое файла. Если файла не было, он будет создан.',null,F('report.txt','w',[],-1)),
+  S(1,[M0],{},null,'write() записывает строку ровно в том виде, в котором её передали.',null,F('report.txt','w',['Отчёт'],0)),
+  S(2,[M0],{},null,'Вторая строка дописывается после первой, так как файл открыт на запись.',null,F('report.txt','w',['Отчёт','Учеников: 2'],1)),
+  S(4,[M0],{},null,'Блок with закончился, файл закрыт. Теперь print выводит сообщение на экран.','Файл записан',F('report.txt','w',['Отчёт','Учеников: 2'],-1,false))
+]},
+{ title:'Добавление: режим "a"', code:[
+  'with open("log.txt", "a", encoding="utf-8") as f:',
+  '    f.write("Новая запись\\n")',
+  '',
+  'with open("log.txt", encoding="utf-8") as f:',
+  '    print(f.read())'],
+  steps:[
+  S(0,[M0],{},null,'Режим "a" не стирает файл, а дописывает данные в конец. Старая строка остаётся на месте.',null,F('log.txt','a',['Старт программы'],-1)),
+  S(1,[M0],{},null,'write() добавляет новую строку после уже существующего текста.',null,F('log.txt','a',['Старт программы','Новая запись'],1)),
+  S(3,[M0],{},null,'Первый блок закрыт. Открываем тот же файл снова, уже для чтения.',null,F('log.txt','r',['Старт программы','Новая запись'],-1,false)),
+  S(4,[M0],{},null,'Метод read() возвращает весь текст. print выводит его на экран.','Старт программы\nНовая запись',F('log.txt','r',['Старт программы','Новая запись'],-1,false))
+]},
+{ title:'Сумма чисел из файла', code:[
+  'total = 0',
+  'with open("numbers.txt", encoding="utf-8") as f:',
+  '    for line in f:',
+  '        total = total + int(line)',
+  'print(total)'],
+  steps:[
+  S(0,[M0],{},null,'Создаём переменную total со значением 0. Это будет сумма.'),
+  S(1,[M0],{total:0},null,'Открываем файл для чтения.',null,F('numbers.txt','r',['12','30','8'],-1)),
+  S(2,[M0],{total:0, line:'12\n'},null,'Первая строка: 12 и перевод строки.',null,F('numbers.txt','r',['12','30','8'],0)),
+  S(3,[M0],{total:12, line:'12\n'},null,'int() превращает текст в число. Пробелы и перевод строки по краям int() игнорирует.',null,F('numbers.txt','r',['12','30','8'],0)),
+  S(2,[M0],{total:12, line:'30\n'},null,'Следующая строка: 30.',null,F('numbers.txt','r',['12','30','8'],1)),
+  S(3,[M0],{total:42, line:'30\n'},null,'Теперь total равно 12 + 30 = 42.',null,F('numbers.txt','r',['12','30','8'],1)),
+  S(2,[M0],{total:42, line:'8'},null,'Последняя строка файла: 8.',null,F('numbers.txt','r',['12','30','8'],2)),
+  S(3,[M0],{total:50, line:'8'},null,'total становится 50.',null,F('numbers.txt','r',['12','30','8'],2)),
+  S(4,[M0],{total:50},null,'Цикл закончился. Печатаем результат.','50',F('numbers.txt','r',['12','30','8'],-1,false))
+]}
+];
+let exIdx = 0, stepIdx = 0, playTimer = null;
+const finished = new Set();
+
+function renderTabs(){
+  $('#exTabs').innerHTML = EXAMPLES.map((e,i) =>
+    `<button class="tab ${i===exIdx?'on':''}" data-i="${i}">${esc(e.title)}</button>`).join('');
+  document.querySelectorAll('#exTabs .tab').forEach(b => b.onclick = () => {
+    exIdx = +b.dataset.i; stepIdx = 0; stopPlay(); renderTabs(); renderTrace();
+  });
+}
+const varsHTML = o => {
+  if (!o || !Object.keys(o).length) return '<div class="none">пусто</div>';
+  return Object.entries(o).map(([k,v]) => `<div class="var"><b>${esc(k)}</b> = ${esc(fmtVal(v))}</div>`).join('');
+};
+function fileHTML(f){
+  if (!f) return '<div class="none">файл сейчас не открыт</div>';
+  const head = `<div class="fname">${esc(f.name)} · режим "${esc(f.mode)}" · ${f.open ? 'открыт' : 'закрыт'}</div>`;
+  const body = f.lines.length
+    ? f.lines.map((l,i) => `<div class="fline ${i===f.cur?'cur':''}">${i+1}. ${esc(l)}</div>`).join('')
+    : '<div class="none">файл пуст</div>';
+  return head + body;
+}
+function renderTrace(){
+  const ex = EXAMPLES[exIdx], s = ex.steps[stepIdx], last = ex.steps.length - 1;
+  $('#codeBox').innerHTML = ex.code.map((line,i) =>
+    `<div class="ln ${s.l===i?'hl':''}"><span class="no">${i+1}</span><span class="tx">${esc(line)||'&nbsp;'}</span></div>`).join('');
+  $('#stack').innerHTML = s.st.slice().reverse().map((f,i) =>
+    `<div class="frame ${i===0?'top':''}">${esc(f)}</div>`).join('');
+  $('#fileBox').innerHTML = fileHTML(s.file);
+  $('#vars').innerHTML = varsHTML(s.g);
+  const outs = ex.steps.slice(0, stepIdx + 1).filter(x => x.out !== undefined && x.out !== null).map(x => x.out);
+  $('#console').textContent = outs.length ? outs.join('\n') : '(пока тихо)';
+  $('#say').textContent = s.t;
+  $('#stepNo').textContent = `Шаг ${stepIdx+1} из ${last+1}`;
+  $('#bar').style.width = ((stepIdx+1)/(last+1)*100) + '%';
+  $('#prevBtn').disabled = stepIdx === 0;
+  $('#firstBtn').disabled = stepIdx === 0;
+  $('#nextBtn').disabled = stepIdx === last;
+  if (stepIdx === last && !finished.has(exIdx)){ finished.add(exIdx); addStars(1); confetti(); }
+}
+function stopPlay(){ clearInterval(playTimer); playTimer = null; $('#playBtn').textContent = 'Авто'; }
+function nextStep(){
+  const last = EXAMPLES[exIdx].steps.length - 1;
+  if (stepIdx < last){ stepIdx++; renderTrace(); }
+  if (stepIdx >= last) stopPlay();
+}
+function prevStep(){ if (stepIdx > 0){ stepIdx--; renderTrace(); } }
+function togglePlay(){
+  if (playTimer){ stopPlay(); return; }
+  if (stepIdx >= EXAMPLES[exIdx].steps.length - 1) stepIdx = 0;
+  renderTrace();
+  playTimer = setInterval(nextStep, +$('#speed').value);
+  $('#playBtn').textContent = 'Пауза';
+}
+$('#nextBtn').onclick = () => { stopPlay(); nextStep(); };
+$('#prevBtn').onclick = () => { stopPlay(); prevStep(); };
+$('#firstBtn').onclick = () => { stopPlay(); stepIdx = 0; renderTrace(); };
+$('#playBtn').onclick = togglePlay;
+$('#speed').onchange = () => { if (playTimer){ stopPlay(); togglePlay(); } };
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea,input,select')) return;
+  const r = document.getElementById('g2').getBoundingClientRect();
+  if (r.top > window.innerHeight || r.bottom < 0) return;
+  if (e.key === 'ArrowRight'){ stopPlay(); nextStep(); }
+  if (e.key === 'ArrowLeft'){ stopPlay(); prevStep(); }
+});
+
+/* ---------- квиз ---------- */
+const QUIZ = [
+ {q:'Что делает режим "w" в функции open()?',
+  o:['Открывает файл только для чтения','Стирает старое содержимое и записывает заново','Добавляет текст в конец файла','Создаёт новую папку'], a:1,
+  why:'Режим "w" (write) очищает файл при открытии. Если хотите сохранить старые данные, используйте режим "a".'},
+ {q:'Что вернёт f.readline() при первом вызове для файла с текстом "первая\\nвторая\\n"?',
+  o:['"первая\\nвторая\\n"','"первая"','"первая\\n"','["первая", "вторая"]'], a:2,
+  why:'readline() возвращает одну строку вместе с символом перевода строки \\n. Список вернёт readlines(), а весь текст — read().'},
+ {q:'Зачем нужен блок with при работе с файлом?',
+  o:['Он ускоряет чтение файла','Он автоматически закрывает файл, даже если в блоке возникла ошибка','Он превращает текст в числа','Он создаёт резервную копию файла'], a:1,
+  why:'Блок with гарантирует закрытие файла при выходе из блока, в том числе при исключении. Открытые файлы занимают ресурсы системы.'},
+ {q:'Что вернёт выражение "Аня;5\\n".strip().split(";") ?',
+  o:['["Аня;5"]','["Аня", "5"]','["Аня", "5\\n"]','"Аня 5"'], a:1,
+  why:'strip() убирает \\n по краям, а split(";") делит строку по точке с запятой. Получается список из имени и оценки.'},
+ {q:'Что произойдёт, если открыть несуществующий файл в режиме "r"?',
+  o:['Файл создастся пустым','Возникнет ошибка FileNotFoundError','open() вернёт пустую строку','Программа продолжит работу без ошибки'], a:1,
+  why:'В режиме чтения Python не создаёт новый файл. Если файла нет, возникает FileNotFoundError.'},
+ {q:'Что выведет программа?\n\nwith open("a.txt", "w", encoding="utf-8") as f:\n    f.write("один\\n")\nwith open("a.txt", "a", encoding="utf-8") as f:\n    f.write("два\\n")\nwith open("a.txt", encoding="utf-8") as f:\n    print(f.read())',
+  o:['один','два','один и два в двух строках','два и один в двух строках'], a:2,
+  why:'Режим "w" создаёт файл с текстом "один". Режим "a" дописывает "два". Файл содержит две строки, которые read() возвращает целиком.'}
+];
+let quizRight = 0, quizAnswered = 0;
+function renderQuiz(){
+  $('#quiz').innerHTML = QUIZ.map((item,qi) => {
+    const parts = item.q.split('\n');
+    const head = parts[0];
+    const code = parts.slice(1).join('\n').trim();
+    return `
+    <div class="q">
+      <b>${qi+1}.</b> ${esc(head)}
+      ${code ? `<pre>${esc(code)}</pre>` : ''}
+      <div class="opts">${item.o.map((o,oi) =>
+        `<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
+      <div class="why" id="w${qi}"></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.q, +b.dataset.o));
+}
+function answer(qi, oi){
+  const item = QUIZ[qi];
+  const btns = document.querySelectorAll(`.opt[data-q="${qi}"]`);
+  if (btns[0].disabled) return;
+  btns.forEach(b => b.disabled = true);
+  btns[item.a].classList.add('ok');
+  const ok = oi === item.a;
+  if (!ok) btns[oi].classList.add('bad');
+  $('#w'+qi).innerHTML = (ok ? '<b class="done">Верно!</b> ' : '<b>Почти.</b> ') + esc(item.why);
+  quizAnswered++;
+  if (ok){ quizRight++; addStars(1); confetti(); }
+  if (quizAnswered === QUIZ.length){
+    const box = $('#quizScore'); box.style.display = 'block';
+    const msg = quizRight === QUIZ.length ? 'Все ответы верны. Работа с файлами освоена.' :
+                quizRight >= 4 ? 'Хороший результат. Разберите ошибки по объяснениям.' :
+                'Перечитайте раздел 2 и пройдите квиз ещё раз.';
+    box.innerHTML = `<b>Результат: ${quizRight} из ${QUIZ.length}.</b> ${msg}`;
+  }
+}
+
+/* ---------- практикум ---------- */
+const TASKS = [{"group": "main", "num": "1", "title": "Смайлик-детектор", "files": ["chat.txt"], "goal": "В файле chat.txt записаны сообщения из чата. Посчитайте, сколько раз встречается «:)», и выведите число.", "rules": ["Откройте chat.txt для чтения (encoding=\"utf-8\").", "Прочитайте текст целиком и найдите все вхождения строки «:)».", "Выведите количество вхождений."], "answer": "14", "example": "Привет :) Всё супер :) :(  →  2", "hint": "Метод count() считает, сколько раз подстрока встречается в строке."}, {"group": "main", "num": "2", "title": "Перевёртыши", "files": ["spell.txt"], "goal": "Переверните каждое слово в тексте из файла spell.txt. Порядок слов не меняется.", "rules": ["Прочитайте файл построчно.", "Разбейте каждую строку на слова по пробелам.", "Переверните каждое слово срезом [::-1].", "Соберите слова обратно через пробел и выведите каждую строку."], "answer": "горип и ток\nлотс и дас\nамам алым умар\nапмал ан енко\nалокш у икер\nкиже в енамут\nйач с мономил\nагинк ан еклоп\nретев в елоп\nацитп ан ектев\nецнлос дан момод\nмод у игород", "example": "пирог и кот  →  горип и тко", "hint": "Срез строки с шагом -1 возвращает её в обратном порядке."}, {"group": "main", "num": "3", "title": "Счёт в кафе", "files": ["menu.txt", "order.txt"], "goal": "В файле menu.txt записаны блюда и цены, в файле order.txt — заказ. Посчитайте итоговую сумму.", "rules": ["Прочитайте menu.txt и сохраните цены в словарь «название → цена».", "Прочитайте order.txt. Для каждой строки найдите цену в словаре и прибавьте её к сумме.", "Выведите итоговую сумму."], "answer": "2890", "example": "menu: pizza 300, tea 80; order: pizza, tea, pizza  →  680", "hint": "Строку из menu.txt разбейте методом split(), а цену превратите в число через int()."}, {"group": "main", "num": "4", "title": "Самая быстрая черепашка", "files": ["race.txt"], "goal": "В файле race.txt для каждой черепашки записано имя и время в секундах. Выведите имя самой быстрой.", "rules": ["Прочитайте файл построчно и разбейте каждую строку на имя и время.", "Превратите время в число через int().", "Найдите черепашку с минимальным временем.", "Выведите её имя."], "answer": "Быстрик", "example": "Тортилла 42, Кругляш 37, Крушка 51  →  Кругляш", "hint": "Запомните лучшее время и имя в двух переменных и обновляйте их внутри цикла."}, {"group": "main", "num": "5", "title": "Считалка гласных", "files": ["poem.txt"], "goal": "Посчитайте гласные буквы в файле poem.txt.", "rules": ["Гласные буквы: а, е, ё, и, о, у, ы, э, ю, я. Регистр не важен.", "Прочитайте файл целиком и переберите все символы.", "Посчитайте символы, которые входят в список гласных."], "answer": "89", "example": "мама мыла раму  →  6", "hint": "Чтобы не учитывать регистр, переведите текст в нижний регистр методом lower()."}, {"group": "main", "num": "6", "title": "Зоопарк", "files": ["zoo.txt"], "goal": "В файле zoo.txt записаны животные и их звуки в формате «Животное: звук». Программа получает название животного от пользователя и выводит его звук. Если животного нет, вывести «Такого зверя нет!».", "rules": ["Прочитайте файл и сохраните соответствия в словарь.", "Спросите название животного через input().", "Если животное есть в словаре, выведите звук. Иначе выведите «Такого зверя нет!»."], "answer": "Ввод: Собака → Вывод: гав\nВвод: Слон → Вывод: Такого зверя нет!", "example": "Собака → гав;  Слон → Такого зверя нет!", "hint": "Разбейте строку по «: », чтобы получить название и звук отдельно."}, {"group": "main", "num": "7", "title": "Угадай число", "files": [], "goal": "Программа загадывает число 7. Пользователь вводит числа, пока не угадает. После каждой попытки программа выводит «Больше» или «Меньше», а когда число угадано, выводит количество попыток.", "rules": ["Пока введённое число не равно 7, выводите «Больше» или «Меньше».", "Считайте попытки и при угадывании выведите «Угадал за N попыток»."], "answer": "Ввод: 3, 9, 7\nВывод: Больше, Меньше, Угадал за 3 попытки", "example": null, "hint": "Используйте цикл while и счётчик попыток."}, {"group": "alt", "num": "1а", "title": "Хаха в чате", "files": ["class_chat.txt"], "goal": "В классном чате (файл class_chat.txt) посчитайте, сколько раз написано «хаха».", "rules": ["Прочитайте файл целиком.", "Переведите текст в нижний регистр методом lower(), чтобы «Хаха» и «хаха» считались одинаково.", "Посчитайте вхождения строки «хаха» методом count() и выведите число."], "answer": "6", "example": "Входной текст: «Ну ты даёшь хаха хаха»  →  2", "hint": null}, {"group": "alt", "num": "2а", "title": "Записка от друга", "files": ["note.txt"], "goal": "Друг прислал записку (файл note.txt), в которой каждое слово написано задом наперёд. Переверните слова обратно.", "rules": ["Прочитайте файл построчно.", "Переверните каждое слово срезом [::-1].", "Выведите каждую строку с исправленными словами."], "answer": "стол и сад\nмама мыла раму\nлампа на окне\nкнига на полке\nветер в поле\nптица на ветке\nчай с лимоном\nшкола у реки", "example": "Входной текст: «лотс и дас»  →  стол и сад", "hint": null}, {"group": "alt", "num": "3а", "title": "Покупки в магазине", "files": ["prices.txt", "cart.txt"], "goal": "В файле prices.txt записаны цены, в файле cart.txt — покупки. Посчитайте сумму.", "rules": ["Прочитайте prices.txt и сохраните цены в словарь.", "Прочитайте cart.txt. Для каждой покупки прибавьте её цену к сумме.", "Выведите сумму."], "answer": "1160", "example": "prices: молоко 90, хлеб 40, яблоко 25; cart: хлеб, молоко, яблоко  →  155", "hint": null}, {"group": "alt", "num": "4а", "title": "Самый быстрый самокатчик", "files": ["scooter.txt"], "goal": "В файле scooter.txt записано, за сколько секунд каждый самокатчик проехал круг. Выведите имя самого быстрого.", "rules": ["Прочитайте файл построчно.", "Превратите время в число через int().", "Выведите имя с минимальным временем."], "answer": "Саша", "example": "Саша 42, Лена 37, Миша 51  →  Лена", "hint": null}, {"group": "alt", "num": "5а", "title": "Загадка", "files": ["riddle.txt"], "goal": "Посчитайте гласные буквы в загадке из файла riddle.txt.", "rules": ["Гласные буквы: а, е, ё, и, о, у, ы, э, ю, я. Регистр не важен.", "Прочитайте файл целиком и посчитайте гласные.", "Выведите число."], "answer": "53", "example": "Входной текст: «Зимой и летом одним цветом»  →  9", "hint": null}, {"group": "alt", "num": "6а", "title": "Ферма", "files": ["farm.txt"], "goal": "В файле farm.txt записаны животные и их звуки. Программа получает название животного от пользователя и выводит его звук. Если животного нет, вывести «Такого животного нет!».", "rules": ["Прочитайте файл и сохраните соответствия в словарь.", "Спросите название животного через input().", "Если животное есть в словаре, выведите звук. Иначе выведите «Такого животного нет!»."], "answer": "Ввод: Утка → Вывод: кря\nВвод: Лев → Вывод: Такого животного нет!", "example": "Утка → кря;  Лев → Такого животного нет!", "hint": "Разбейте строку по «: », чтобы получить название и звук отдельно."}, {"group": "alt", "num": "7а", "title": "Капитан загадал число", "files": ["team_guesses.txt"], "goal": "Капитан загадал число 10. Команда называет числа по очереди: они записаны в файле team_guesses.txt, по одному числу в строке. После каждой попытки программа выводит «Больше» или «Меньше», а когда число угадано, выводит количество попыток.", "rules": ["Прочитайте числа из team_guesses.txt вместо ввода с клавиатуры.", "Пока число не равно 10, выводите «Больше» или «Меньше».", "Считайте попытки и при угадывании выведите «Угадал за N попыток»."], "answer": "Ввод: 4, 12, 10\nВывод: Больше, Меньше, Угадал за 3 попытки", "example": "Числа 4, 12, 10  →  Больше, Меньше, Угадал за 3 попытки", "hint": "Используйте цикл while и счётчик попыток."}, {"group": "extra", "num": "8", "title": "Ступеньки", "files": ["steps.txt"], "goal": "В файле steps.txt записаны высоты ступенек, по одной на строке. Посчитайте, сколько раз следующая ступенька выше предыдущей.", "rules": ["Прочитайте все высоты в список чисел.", "Сравните каждую ступеньку с предыдущей.", "Выведите количество случаев, когда следующая выше."], "answer": "9", "example": "3, 5, 4, 6  →  2", "hint": "Сравнивайте элементы списка с индексами i и i-1."}, {"group": "extra", "num": "9", "title": "Имена", "files": ["file5.txt", "file6.txt"], "goal": "Даны два файла: file5.txt (мужские имена) и file6.txt (женские имена). Каждая строка содержит имя и процент популярности. Программа спрашивает у пользователя «м» (мужские) или «ж» (женские) и количество имён n. Затем выводит первые n имён из соответствующего файла без процентов.", "rules": ["Спросите у пользователя строку вида «5 м» и разделите её на число и букву.", "Выберите файл: file5.txt для «м», file6.txt для «ж».", "Выведите первые n имён без процентов через пробел."], "answer": "Ввод: 5 м\nВывод: Александр Максим Иван Дмитрий Андрей", "example": "Ввод: 5 м  →  Александр Максим Иван Дмитрий Андрей", "hint": "Строку разбейте методом split(). Из строки с именем и процентом возьмите только первый элемент."}, {"group": "extra", "num": "10", "title": "Склейка", "files": ["a.txt", "b.txt"], "goal": "Программа читает файлы a.txt и b.txt и записывает в all.txt сначала все строки из a.txt, а потом все строки из b.txt.", "rules": ["Откройте a.txt и b.txt для чтения.", "Откройте all.txt для записи.", "Перепишите строки из a.txt, а затем из b.txt."], "answer": "Содержимое all.txt:\nраз\nдва\nчетыре\nпять\nшесть\nсемь\nтри\nвосемь\nдевять\nдесять", "example": "a.txt: раз, два; b.txt: три  →  all.txt: раз, два, три", "hint": null}, {"group": "extra", "num": "11", "title": "Приглашения", "files": ["template.txt", "names.txt"], "goal": "В файле template.txt записан текст с местом для имени: «Привет, [ИМЯ]! Приходи на праздник.» В файле names.txt записаны имена, по одному на строке. Программа создаёт файл invites.txt, в котором для каждого имени есть свой текст приглашения. Приглашения разделены пустой строкой.", "rules": ["Прочитайте текст шаблона из template.txt.", "Прочитайте имена из names.txt, по одному на строку.", "Для каждого имени замените [ИМЯ] на имя и запишите результат в invites.txt. Между приглашениями оставляйте пустую строку."], "answer": "Содержимое invites.txt:\nПривет, Аня! Приходи на праздник.\n\nПривет, Миша! Приходи на праздник.\n\nПривет, Катя! Приходи на праздник.\n\nПривет, Дима! Приходи на праздник.\n\nПривет, Лиза! Приходи на праздник.\n\nПривет, Костя! Приходи на праздник.\n\nПривет, Оля! Приходи на праздник.\n\nПривет, Артём! Приходи на праздник.", "example": "names.txt: Аня, Миша  →  два приглашения, разделённые пустой строкой", "hint": "Метод replace(\"[ИМЯ]\", имя) заменяет место для имени в тексте."}];
+const GROUPS = {main:'Основной блок (задачи 1–7)', alt:'Дублёры: задания с буквой «а» (1а–7а)', extra:'Дополнительные задачи (8–11)'};
+
+function renderTasks(){
+  let html = '', last = '';
+  TASKS.forEach(t => {
+    if (t.group !== last){ html += `<h3>${esc(GROUPS[t.group])}</h3>`; last = t.group; }
+    const files = t.files.map(name => `
+      <div class="filebar">
+        <button class="btn" data-dl="${esc(name)}">Скачать ${esc(name)}</button>
+        <button class="btn g" data-copy="${esc(name)}">Копировать текст</button>
+        <span class="hint">${FILES[name].split('\n').filter(x => x !== '').length} строк</span>
+      </div>
+      <details><summary>Показать содержимое ${esc(name)}</summary><pre class="filepre">${esc(FILES[name])}</pre></details>`).join('');
+    html += `
+    <div class="q">
+      <b>Задача ${esc(t.num)}. ${esc(t.title)}</b>
+      ${files}
+      <p style="margin:10px 0 6px"><b>Что нужно сделать:</b> ${esc(t.goal)}</p>
+      ${t.example ? `<p class="hint" style="margin:6px 0"><b>Пример из условия:</b> ${esc(t.example)}</p>` : ''}
+      <p style="margin:10px 0 4px"><b>Требования:</b></p>
+      <ol style="margin:0 0 8px 20px;padding:0">${t.rules.map(r => `<li style="margin:3px 0">${esc(r)}</li>`).join('')}</ol>
+      ${t.hint ? `<p class="hint" style="margin:6px 0"><b>Подсказка:</b> ${esc(t.hint)}</p>` : ''}
+      <details><summary>Ответ для проверки</summary><pre class="ans">${esc(t.answer)}</pre></details>
+    </div>`;
+  });
+  $('#tasks').innerHTML = html;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-dl]');
+  if (!b) return;
+  const name = b.dataset.dl;
+  const blob = new Blob([FILES[name]], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  const key = btn.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(FILES[key]);
+    btn.textContent = 'Текст скопирован';
+  } catch (err) {
+    btn.textContent = 'Не удалось скопировать';
+  }
+  setTimeout(() => btn.textContent = 'Копировать текст', 2000);
+});
+
+/* ---------- старт ---------- */
+renderTabs();
+renderTrace();
+renderQuiz();
+renderTasks();
+</script>
+</body>
+</html>
